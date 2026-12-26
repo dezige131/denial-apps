@@ -293,11 +293,7 @@ impl Gallery {
         let vp = window.viewport_size();
         let vp_w = f32::from(vp.width);
         let vp_h = f32::from(vp.height);
-        let top_y = if self.wide {
-            INSET
-        } else {
-            self.status_top + INSET
-        };
+        let top_y = self.status_top + INSET;
         let bottom_y = if self.wide { 16.0 } else { GESTURE_INSET };
         let dock_h = if editor.crop_mode { 114.0 } else { 64.0 };
         let stage_top = top_y + GROUP_HEIGHT + 16.0;

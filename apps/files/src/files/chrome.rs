@@ -213,7 +213,7 @@ impl Files {
         div()
             .flex_none()
             .px(px(CONTENT_EDGE))
-            .pt(px(10.))
+            .pt(px(self.status_top + 10.))
             .child(bar)
     }
 

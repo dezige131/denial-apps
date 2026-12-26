@@ -255,6 +255,7 @@ pub struct Gallery {
     focus_handle: FocusHandle,
     pub(super) wide: bool,
     pub(super) status_top: f32,
+    rendered_status_top: f32,
     keyboard: Keyboard,
 
     // Library state
@@ -410,6 +411,7 @@ impl Gallery {
             focus_handle: cx.focus_handle(),
             wide,
             status_top,
+            rendered_status_top: status_top,
             keyboard: Keyboard::default(),
 
             scanning: true,
@@ -1629,6 +1631,10 @@ impl Render for Gallery {
         let width = f32::from(window.viewport_size().width);
         let prev_wide = self.wide;
         let prev_cols = self.grid_columns;
+        let status_changed = self.status_top != self.rendered_status_top;
+        if status_changed {
+            self.rendered_status_top = self.status_top;
+        }
         self.sync_layout_metrics(width);
 
         let was_browse_anim = self.browse_animating(now);
@@ -1648,6 +1654,7 @@ impl Render for Gallery {
 
         if self.wide != prev_wide
             || self.grid_columns != prev_cols
+            || status_changed
             || was_browse_anim
             || now_browse_anim
         {

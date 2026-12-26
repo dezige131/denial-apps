@@ -245,6 +245,7 @@ pub struct Files {
     viewport_height: f32,
     content_width: f32,
     status_top: f32,
+    rendered_status_top: f32,
     keyboard: Keyboard,
 
     home: PathBuf,
@@ -441,6 +442,7 @@ impl Files {
             viewport_height: vh,
             content_width: if wide { (vw - SIDEBAR_WIDTH).max(260.0) } else { vw },
             status_top,
+            rendered_status_top: status_top,
             keyboard,
 
             home: home.clone(),
@@ -2665,6 +2667,10 @@ impl gpui::Render for Files {
         };
         let tier_changed = width_tier(content_width) != width_tier(self.content_width);
         self.content_width = content_width;
+        let status_changed = self.status_top != self.rendered_status_top;
+        if status_changed {
+            self.rendered_status_top = self.status_top;
+        }
         let layout_changed = new_wide != self.wide || new_cols != self.grid_columns || tier_changed;
         if layout_changed {
             self.wide = new_wide;
@@ -2738,7 +2744,7 @@ impl gpui::Render for Files {
                     || self.top_fade.is_some_and(|t| t.running(now))
                     || spinning));
 
-        if layout_changed || screens_anim_before || screens_anim_after {
+        if layout_changed || status_changed || screens_anim_before || screens_anim_after {
             self.screens.update(cx, |_, cx| cx.notify());
         }
 

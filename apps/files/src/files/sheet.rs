@@ -496,13 +496,15 @@ impl Files {
         }
 
         const MENU_W: f32 = 224.0;
-        let est_h = (row_count as f32 * 34.0 + 36.0).min(self.viewport_height - 16.0);
+        let top_min = self.status_top + 8.0;
+        let est_h =
+            (row_count as f32 * 34.0 + 36.0).min((self.viewport_height - top_min - 8.0).max(80.0));
         let x = f32::from(menu.position.x)
             .min((self.viewport_width - MENU_W - 8.0).max(8.0))
             .max(8.0);
         let y = f32::from(menu.position.y)
-            .min((self.viewport_height - est_h - 8.0).max(8.0))
-            .max(8.0);
+            .min((self.viewport_height - est_h - 8.0).max(top_min))
+            .max(top_min);
 
         let card = modal_island(&look)
             .id("context-menu-card")

@@ -36,7 +36,8 @@ impl Files {
         } else {
             ISLAND_GAP + 112.0
         };
-        let sidebar_h = self.viewport_height - (10.0 + GROUP_HEIGHT + ISLAND_GAP) - 12.0;
+        let sidebar_h =
+            self.viewport_height - (self.status_top + 10.0 + GROUP_HEIGHT + ISLAND_GAP) - 12.0;
         let outer_scroll = sidebar_h < places_h + bm_h + min_drives_h;
 
         let sections = self.navigation_sections(true, outer_scroll, now, cx);

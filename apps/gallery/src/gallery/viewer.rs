@@ -315,7 +315,7 @@ impl Gallery {
         let h = f32::from(bounds.size.height);
         let min_x = if self.wide { SIDEBAR_WIDTH - 4.0 } else { -w };
         let top_cover = if self.wide {
-            INSET + GROUP_HEIGHT
+            self.status_top + INSET + GROUP_HEIGHT
         } else if self.query.is_empty() && !matches!(self.section, Section::Album(_)) {
             (self.status_top + INSET + GROUP_HEIGHT - self.scroll_away.away()).max(0.0)
         } else {
@@ -1444,11 +1444,7 @@ impl Gallery {
         let may_be_wallpaper = current_item.is_some_and(|i| self.may_be_wallpaper(&i.path));
         let is_fav = current_item.is_some_and(|i| i.favorite);
         let current_path = current_item.map(|i| i.path.clone());
-        let top_y = if self.wide {
-            INSET
-        } else {
-            self.status_top + INSET
-        };
+        let top_y = self.status_top + INSET;
         let bottom_y = if self.wide { 16.0 } else { GESTURE_INSET };
 
         let bars = (opacity > 0.01).then(|| {

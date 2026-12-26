@@ -1218,7 +1218,7 @@ impl Clock {
             .w(px(SIDEBAR_WIDTH))
             .flex_none()
             .h_full()
-            .pt(px(16.))
+            .pt(px(self.status_top + 16.))
             .px(px(12.))
             .pb(px(12.))
             .opacity(launch_alpha)
@@ -1306,7 +1306,7 @@ impl Render for Clock {
         denial_look_gpui::motion::drive(window, animating);
 
         let top_pad = if self.wide {
-            16.0
+            self.status_top + 16.0
         } else {
             self.status_top + INSET + content_top()
         };
